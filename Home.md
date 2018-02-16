@@ -3,7 +3,7 @@ Everything important is in the `FC16` class, which has the following methods:
 
 ## Constructor
 
-### FC16(int csPin, int numDevices)
+### FC16(int csPin, int numDevices = 1)
 Constructor. Requires pin number for the `CS` (`LOAD`) signal and number of devices (1-8). Typical number of FC-16 modules is 4 and you can chain the blocks together to make 8 module chain.
 
 ## Display properties
@@ -17,8 +17,11 @@ Clears entire display (turns all LEDs off).
 ### void setIntensity(int intensity)
 Sets brightness to value from 0 (lowest) to 15 (highest).
 
-### void shutdown(bool status)
-Sets shutdown status of the display. If `true`, display is shut down, if `false`, display is turned on.
+### void begin()
+Turn on the display.
+
+### void end()
+Turn off the display.
 
 ## Basic drawing
 
@@ -41,3 +44,9 @@ Returns number of columns taken by text set by last call of `setText`.
 
 ### bool update()
 Advances text scrolling animation by single step. Call repeatedly in `loop` method with appropriate pauses depending on desired scroll speed. Returns `true` when scrolling animation completes, `false` otherwise.
+
+## Clock display
+
+### void setClock(byte part1, byte part2, byte part3, int offset = 0)
+Method optimized for displaying time information (`hh:mm:ss` or `mm:ss:ff`) on single 4-module display. The first two parts are displayed in big 4x8 font. The last part (`ss` or `ff`, depending on use) is displayed using smaller 3x6 font to fit to 32x8 bitmap. 
+The `offset`argument allows to offset the display by given number of columns.
