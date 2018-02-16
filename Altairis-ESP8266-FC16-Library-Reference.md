@@ -14,7 +14,7 @@ Returns number of available columns (8 * number of modules).
 Clears entire display (turns all LEDs off).
 
 ### void setIntensity(int intensity)
-Sets brightness to value from 0 (lowest) to 15 (highest).
+Sets brightness to value from `0` (lowest) to `15` (highest).
 
 ### void begin()
 Turn on the display.
@@ -25,10 +25,10 @@ Turn off the display.
 ## Basic drawing
 
 ### void setLed(int row, int col, bool state)
-Sets value of given LED (0, 0 is left top).
+Sets value of given LED (`[0, 0]` is left top).
 
 ### void setColumn(int col, byte value)
-Sets value of given column (starting with 0 from left). The `value` is binary mask, with the most significant bit at bottom.
+Sets value of given column (starting with `0` from left). The `value` is binary mask, with the most significant bit at bottom.
 
 ### void setBitmap(const byte* bitmap)
 Sets bitmap to display. Expects binary mask of length equal to value returned by `getColumnCount`. For bitmap structure see `setColumn`.
@@ -36,7 +36,9 @@ Sets bitmap to display. Expects binary mask of length equal to value returned by
 ## Text scroll
 
 ### void setText(char* text)
-Sets text to scroll on display.
+Sets text to scroll on display. All standard 7-bit ASCII characters and a few special ones (inspired by the [CP437](https://en.wikipedia.org/wiki/Code_page_437) code page) are supported.
+
+If text is longer than the display, do not forget to call `update()` regularly to scroll it.
 
 ### int getTextColumns()
 Returns number of columns taken by text set by last call of `setText`.
