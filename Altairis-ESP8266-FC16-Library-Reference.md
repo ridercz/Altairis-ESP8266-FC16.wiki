@@ -1,4 +1,3 @@
-# Altairis ESP8266-FC16 Library Reference
 Everything important is in the `FC16` class, which has the following methods:
 
 ## Constructor
