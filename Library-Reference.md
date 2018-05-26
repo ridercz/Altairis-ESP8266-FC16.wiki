@@ -48,6 +48,7 @@ Advances text scrolling animation by single step. Call repeatedly in `loop` meth
 
 ## Clock display
 
-### void setClock(byte part1, byte part2, byte part3, int offset = 0)
+### void setClock(byte part1, byte part2, byte part3, int offset = 0, showDots = 0)
 Method optimized for displaying time information (`hh:mm:ss` or `mm:ss:ff`) on single 4-module display. The first two parts are displayed in big 4x8 font. The last part (`ss` or `ff`, depending on use) is displayed using smaller 3x6 font to fit to 32x8 bitmap. 
-The `offset`argument allows to offset the display by given number of columns.
+The optional `offset`argument allows to offset the display by given number of columns.
+The optional `showDots` argument controls if the `:` characters are displayed or not.
