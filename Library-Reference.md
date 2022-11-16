@@ -35,10 +35,12 @@ Sets bitmap to display. Expects binary mask of length equal to value returned by
 
 ## Text scroll
 
-### void setText(char* text)
+### void setText(char* text, int deviceLeft = 0, int deviceRight = 0)
 Sets text to scroll on display. All standard 7-bit ASCII characters and a few special ones (inspired by the [CP437](https://en.wikipedia.org/wiki/Code_page_437) code page) are supported.
 
 If text is longer than the display, do not forget to call `update()` regularly to scroll it.
+
+The optional `deviceLeft` and `deviceRight` arguments allows to specify on which subset of modules (indexed from left, beginning with zero) the text should be scrolled. If the `deviceRight` argument is omitted or set to `0`, the rightmost display is used.
 
 ### int getTextColumns()
 Returns number of columns taken by text set by last call of `setText`.
@@ -50,5 +52,5 @@ Advances text scrolling animation by single step. Call repeatedly in `loop` meth
 
 ### void setClock(byte part1, byte part2, byte part3, int offset = 0, showDots = 0)
 Method optimized for displaying time information (`hh:mm:ss` or `mm:ss:ff`) on single 4-module display. The first two parts are displayed in big 4x8 font. The last part (`ss` or `ff`, depending on use) is displayed using smaller 3x6 font to fit to 32x8 bitmap. 
-The optional `offset`argument allows to offset the display by given number of columns.
+The optional `offset` argument allows to offset the display by given number of columns.
 The optional `showDots` argument controls if the `:` characters are displayed or not.
