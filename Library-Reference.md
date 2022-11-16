@@ -35,7 +35,7 @@ Sets bitmap to display. Expects binary mask of length equal to value returned by
 
 ## Text scroll
 
-### void setText(char* text, int deviceLeft = 0, int deviceRight = 0)
+### void setText(const char* text, int deviceLeft = 0, int deviceRight = 0)
 Sets text to scroll on display. All standard 7-bit ASCII characters and a few special ones (inspired by the [CP437](https://en.wikipedia.org/wiki/Code_page_437) code page) are supported.
 
 If text is longer than the display, do not forget to call `update()` regularly to scroll it.
